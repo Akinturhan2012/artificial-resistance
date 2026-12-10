@@ -797,30 +797,28 @@
                 revealItems.forEach((item) => item.classList.add('is-visible'));
             }
 
-            // Trigger platform download without exposing any file names or extensions
+            // Show the existing status message, then download the selected package from the site root.
             function startPlatformDownload(platform) {
                 const dict = translations[currentLang];
                 downloadStatusBanner.classList.remove('hidden');
                 downloadStatusText.textContent = platform + dict.dlDownloadingSuffix;
 
-                try {
-                    const packageInfo = [
-                        'YAPAY DİRENİŞ / ARTIFICIAL RESISTANCE — v1.0',
-                        'Developer: Akın Turhan',
-                        'Platform: ' + platform
-                    ].join('\n');
-                    const blob = new Blob([packageInfo], { type: 'application/octet-stream' });
-                    const url = URL.createObjectURL(blob);
+                const packageFiles = {
+                    Android: 'artificial%20resistance%20v1.0.apk',
+                    Windows: 'artificial%20resistance%20v1.0.exe',
+                    Linux: 'artificial%20resistance%20v1.0.deb'
+                };
+                const filePath = packageFiles[platform];
+                if (!filePath) return;
+
+                setTimeout(() => {
                     const a = document.createElement('a');
-                    a.href = url;
-                    a.download = 'download';
+                    a.href = './' + filePath;
+                    a.download = decodeURIComponent(filePath);
                     document.body.appendChild(a);
                     a.click();
-                    document.body.removeChild(a);
-                    setTimeout(() => URL.revokeObjectURL(url), 1500);
-                } catch (e) {
-                    // Handled gracefully
-                }
+                    a.remove();
+                }, 500);
             }
 
             // Separate window + full-screen Download Center activation
