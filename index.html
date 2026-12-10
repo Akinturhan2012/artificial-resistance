@@ -803,18 +803,19 @@
                 downloadStatusBanner.classList.remove('hidden');
                 downloadStatusText.textContent = platform + dict.dlDownloadingSuffix;
 
-                const packageFiles = {
-                    Android: 'artificial%20resistance%20v1.0.apk',
-                    Windows: 'artificial%20resistance%20v1.0.exe',
-                    Linux: 'artificial%20resistance%20v1.0.deb'
+                const releaseUrls = {
+                    Android: 'https://github.com/Akinturhan2012/artificial-resistance/releases/download/V1.0/artificial.resistance.v1.0.apk',
+                    Windows: 'https://github.com/Akinturhan2012/artificial-resistance/releases/download/V1.0/artificial.resistance.v1.0.exe',
+                    Linux: 'https://github.com/Akinturhan2012/artificial-resistance/releases/download/V1.0/artificial.resistance.v1.0.deb'
                 };
-                const filePath = packageFiles[platform];
-                if (!filePath) return;
+                const targetUrl = releaseUrls[platform];
+                if (!targetUrl) return;
 
                 setTimeout(() => {
                     const a = document.createElement('a');
-                    a.href = './' + filePath;
-                    a.download = decodeURIComponent(filePath);
+                    a.href = targetUrl;
+                    a.setAttribute('download', '');
+                    a.rel = 'noopener noreferrer';
                     document.body.appendChild(a);
                     a.click();
                     a.remove();
@@ -956,6 +957,22 @@
       var msg = document.getElementById('dl-msg');
       msg.style.display = 'block';
       msg.textContent = platform + ${JSON.stringify(dict.dlDownloadingSuffix)};
+      var urls = {
+        Android: 'https://github.com/Akinturhan2012/artificial-resistance/releases/download/V1.0/artificial.resistance.v1.0.apk',
+        Windows: 'https://github.com/Akinturhan2012/artificial-resistance/releases/download/V1.0/artificial.resistance.v1.0.exe',
+        Linux: 'https://github.com/Akinturhan2012/artificial-resistance/releases/download/V1.0/artificial.resistance.v1.0.deb'
+      };
+      var url = urls[platform];
+      if (!url) return;
+      setTimeout(function () {
+        var a = document.createElement('a');
+        a.href = url;
+        a.setAttribute('download', '');
+        a.rel = 'noopener noreferrer';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }, 500);
     }
   <\/script>
 </body>
