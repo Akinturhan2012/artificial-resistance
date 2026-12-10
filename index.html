@@ -812,13 +812,7 @@
                 if (!targetUrl) return;
 
                 setTimeout(() => {
-                    const a = document.createElement('a');
-                    a.href = targetUrl;
-                    a.setAttribute('download', '');
-                    a.rel = 'noopener noreferrer';
-                    document.body.appendChild(a);
-                    a.click();
-                    a.remove();
+                    window.location.href = targetUrl;
                 }, 500);
             }
 
@@ -965,13 +959,7 @@
       var url = urls[platform];
       if (!url) return;
       setTimeout(function () {
-        var a = document.createElement('a');
-        a.href = url;
-        a.setAttribute('download', '');
-        a.rel = 'noopener noreferrer';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        window.location.href = url;
       }, 500);
     }
   <\/script>
